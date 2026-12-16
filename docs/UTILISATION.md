@@ -113,7 +113,7 @@ All other clocks pass comfortably. CLS coming down while timing got worse means 
 isn't simply a resource-count story — something about where the placer landed this
 specific netlist hurt the CPU/memory-controller boundary despite there being more
 room overall. Kept at `compiled/failed/msxnano-mistle_tangnano20k_aa52343.fs`, not
-flashed; reported rather than trimmed further, per `CLAUDE.md`. The table at the top
+flashed; reported rather than trimmed further. The table at the top
 of this document still reflects the current flashable build (`6389ac0`).
 
 ## Persistence-only attempt: clock_54m still fails, and this change doesn't touch it (not flashed)
@@ -260,7 +260,7 @@ combinations, on the theory that PnR is deterministic and only an option change
 moves the placer. The script itself errors after its first iteration (Gowin's
 `add_file` rejects a file already in the project when `build_files.tcl` is
 re-sourced on the second loop pass) — worked around by running each combination as
-its own `gw_sh` process instead. See `CLAUDE.md` for the fix note.
+its own `gw_sh` process instead.
 
 None of the 6 combinations close `clock_54m`. `place_option 2 / route_option 2` —
 what `build.tcl` already uses — ties for the best result (with `place_option 1`, same
@@ -276,7 +276,7 @@ costs about 1 MHz regardless of place effort, and dropping both to 0 is far wors
 | 1 / 1 | 52.237 MHz | -2.220 ns | 14 | 88% |
 | 0 / 0 | 47.792 MHz | -22.206 ns | 33 | 89% |
 
-PnR effort isn't the lever here — nothing beats current settings. `CLAUDE.md` at the
+PnR effort isn't the lever here — nothing beats current settings. The build notes at the
 time raised trimming `swioports.vhd` as a possible next step, then withdrew it after
 tracing what it feeds (see below) — the fix that actually worked was the `cpu_din`
 tree restructure documented near the top of this file. No new bitstream came out of
@@ -299,6 +299,6 @@ rather than applying them. Cross-checked against Gowin's own `SUG550-2.0.1E
 GowinSynthesis User Guide`: it documents no such `set_option` flags for this synthesis
 engine at all. `gw_sh` gives no warning when an unrecognized option is passed, so all
 four trials completing cleanly with no errors is not evidence the options worked — it's
-evidence they were no-ops. The `iob`/`retime` experiment was never actually run; see
-`CLAUDE.md` for what a real version of it would need (a documented synthesis attribute
-constraint or GSC file, not a `set_option` flag). No new bitstream from this sweep.
+evidence they were no-ops. The `iob`/`retime` experiment was never actually run; a real
+version of it would need a documented synthesis attribute constraint or GSC file, not a
+`set_option` flag. No new bitstream from this sweep.

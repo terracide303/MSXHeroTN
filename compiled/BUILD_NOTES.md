@@ -1,7 +1,6 @@
 # Notes from the Windows build machine, for the Mac instance
 
-Read this alongside `docs/UTILISATION.md` (full resource/timing report) and the
-top-level `CLAUDE.md` (build instructions for this machine).
+Read this alongside `docs/UTILISATION.md` (full resource/timing report).
 
 ## Branch note
 
